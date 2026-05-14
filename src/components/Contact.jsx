@@ -1,6 +1,51 @@
 import { motion } from 'framer-motion';
+import { useState } from 'react';
 
 export default function Contact() {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [status, setStatus] = useState('');
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    setStatus('TRANSMITTING...');
+
+    const formData = new FormData(e.target);
+    const data = {
+      service_id: 'service_7igbdjs',
+      template_id: 'template_787r5an',
+      user_id: 'S9XRWkQRe05fDw5bi',
+      template_params: {
+        from_name: formData.get('name'),
+        from_email: formData.get('email'),
+        message: formData.get('message')
+      }
+    };
+
+    try {
+      const response = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(data)
+      });
+
+      if (response.ok) {
+        setStatus('TRANSMISSION SUCCESSFUL');
+        e.target.reset();
+      } else {
+        setStatus('TRANSMISSION FAILED');
+      }
+    } catch (error) {
+      setStatus('TRANSMISSION FAILED');
+    } finally {
+      setIsSubmitting(false);
+      // Reset status after 3 seconds
+      setTimeout(() => setStatus(''), 3000);
+    }
+  };
+
   return (
     <section
       style={{
@@ -45,14 +90,16 @@ export default function Contact() {
             // TRANSMIT MESSAGE
           </h3>
 
-          <form style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+          <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
             <div>
               <label style={{ display: 'block', fontFamily: 'var(--font-mono)', color: 'var(--lavender)', fontSize: '0.8rem', marginBottom: '0.5rem' }}>
                 IDENTIFIER (NAME)
               </label>
               <input
                 type="text"
+                name="name"
                 placeholder="Enter your name"
+                required
                 style={{
                   width: '100%',
                   padding: '0.75rem',
@@ -72,7 +119,9 @@ export default function Contact() {
               </label>
               <input
                 type="email"
+                name="email"
                 placeholder="Enter your email"
+                required
                 style={{
                   width: '100%',
                   padding: '0.75rem',
@@ -91,8 +140,10 @@ export default function Contact() {
                 PAYLOAD (MESSAGE)
               </label>
               <textarea
+                name="message"
                 rows="5"
                 placeholder="Compose your message here..."
+                required
                 style={{
                   width: '100%',
                   padding: '0.75rem',
@@ -108,6 +159,8 @@ export default function Contact() {
             </div>
 
             <motion.button
+              type="submit"
+              disabled={isSubmitting}
               whileHover={{ scale: 1.02, background: 'var(--aged-gold)', color: 'var(--obsidian)' }}
               whileTap={{ scale: 0.98 }}
               style={{
@@ -121,10 +174,11 @@ export default function Contact() {
                 cursor: 'pointer',
                 borderRadius: '4px',
                 transition: 'all 0.3s ease',
-                marginTop: '1rem'
+                marginTop: '1rem',
+                opacity: isSubmitting ? 0.5 : 1
               }}
             >
-              SEND TRANSMISSION
+              {status || 'SEND TRANSMISSION'}
             </motion.button>
           </form>
         </div>
