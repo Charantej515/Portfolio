@@ -1,0 +1,70 @@
+@import './tokens.css';
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-snap-type: y proximity;
+  scroll-behavior: smooth;
+}
+
+body {
+  width: 100%;
+  background-color: var(--obsidian);
+  color: var(--lavender);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  cursor: none; /* We will use a custom cursor */
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--obsidian);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--purple-dim);
+  border-radius: 3px;
+}
+
+/* Text Selection */
+::selection {
+  background: rgba(123, 95, 214, 0.4);
+  color: #fff;
+}
+
+/* Base Typography Classes */
+.font-serif { font-family: var(--font-serif); }
+.font-sans { font-family: var(--font-sans); }
+.font-mono { font-family: var(--font-mono); }
+
+/* 3D Utilities */
+.perspective-container {
+  perspective: 1200px;
+  perspective-origin: 50% 50%;
+  transform-style: preserve-3d;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Hidden Utility */
+.hidden {
+  display: none !important;
+}
+
+/* Canvas utilities */
+canvas {
+  display: block;
+}

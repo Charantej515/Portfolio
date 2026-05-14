@@ -1,0 +1,30 @@
+:root {
+  /* Color Palette */
+  --obsidian: #0A090F;
+  --deep-violet: #13111E;
+  --card-surface: #1A1730;
+  --royal-purple: #7B5FD6;
+  --purple-dim: rgba(123, 95, 214, 0.4);
+  --aged-gold: #C9A84C;
+  --lavender: #E8E3FF;
+  --muted-slate: #6B6580;
+  --paper-cream: #F5F0E8;
+
+  /* Accent Colors for Projects/Skills */
+  --accent-green: #1D9E75;
+  --accent-blue: #2E86AB;
+  --accent-cyan: #3DD1E7;
+  --accent-red: #E0475B;
+
+  /* Typography */
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  /* Core Layout */
+  --z-background: -10;
+  --z-base: 1;
+  --z-elevated: 10;
+  --z-modal: 100;
+  --z-cursor: 9999;
+}
